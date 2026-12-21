@@ -1,0 +1,13 @@
+bin/
+obj/
+check-*/
+.vs/
+.idea/
+*.user
+*.suo
+*.log
+*.cur
+*.ani
+*.zip
+.env
+.env.*
