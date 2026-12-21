@@ -1,6 +1,8 @@
 # Pointerly 指针管理器 1.2.0
 
-适用于 Windows x64。双击 Pointerly.exe 启动，保留同目录的三个 DLL。程序自带 .NET 10 运行时。界面使用 Avalonia 11.3.24，图标使用 Lucide，许可见 Lucide-LICENSE.txt。
+适用于 Windows x64。双击 Pointerly.exe 启动，保留同目录的三个 DLL。程序自带 .NET 10 运行时。界面使用 Avalonia 11.3.24。
+
+Pointerly 采用 [MIT 许可证](LICENSE)。Lucide 图标的许可见 [Lucide-LICENSE.txt](Lucide-LICENSE.txt)。
 
 ## 使用
 

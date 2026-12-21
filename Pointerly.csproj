@@ -12,6 +12,7 @@
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="icons.json" />
+    <None Update="LICENSE" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Update="Lucide-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
     <PackageReference Include="Avalonia.Win32" Version="11.3.24" />
     <PackageReference Include="Avalonia.Skia" Version="11.3.24" />
