@@ -1,6 +1,10 @@
 # Pointerly 指针管理器 1.2.0
 
-适用于 Windows x64。双击 Pointerly.exe 启动，保留同目录的三个 DLL。程序自带 .NET 10 运行时。界面使用 Avalonia 11.3.24。
+作者 [KureYui](https://github.com/Mengkangping)
+
+适用于 Windows x64。双击 `Pointerly-1.2.0-win-x64.msi`，安装后从开始菜单启动 Pointerly。安装包自带 .NET 10 运行时，界面使用 Avalonia 11.3.24。便携版请保留 Pointerly.exe 同目录的三个 DLL。
+
+程序按当前用户安装到 `%LOCALAPPDATA%\Programs\Pointerly`。在 Windows 设置的“应用”中卸载时会保留皮肤库和现有鼠标设置。要恢复系统方案，请先在程序中切换至 Windows 内置方案。
 
 Pointerly 采用 [MIT 许可证](LICENSE)。Lucide 图标的许可见 [Lucide-LICENSE.txt](Lucide-LICENSE.txt)。
 
@@ -34,6 +38,10 @@ Avalonia 负责界面和交互。预览依赖 Windows 的 LoadImageW 和 DrawIco
 若操作失败，将鼠标悬停在底部错误提示可查看完整步骤和错误码。若刷新和回退同时失败，程序保留切换前的临时备份。
 
 ## 源码构建
+
+安装 .NET 10 SDK，用支持 .NET 10 的 Rider 或 Visual Studio 打开 `Pointerly.sln`。等待 NuGet 还原完成，选择 Pointerly 启动配置。Visual Studio 按 F5 调试，Rider 点击运行按钮。首次还原需要访问 NuGet 或已有依赖缓存。
+
+生成 MSI 时，在源码根目录打开 PowerShell，运行 `.\installer\build.ps1`。脚本会将 WiX 5.0.2 安装到本地构建目录，并在 `bin\installer` 下生成自包含安装包。普通开发调试不需要 WiX。
 
 在 Windows x64 安装 .NET 10 SDK 后，在源码根目录运行以下命令。自测模式在当前目录创建独立的 check- 开头的测试目录，使用 Windows Aero 作为静态样例。
 

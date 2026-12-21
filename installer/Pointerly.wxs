@@ -1,0 +1,36 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Pointerly" Manufacturer="$(Publisher)" Version="$(Version)"
+           Scope="perUser" UpgradeCode="d656954b-e1b8-4f4e-ae33-dc6b43ac3f41">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Pointerly is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+    <Icon Id="Pointerly.ico" SourceFile="app.ico" />
+    <Property Id="ARPPRODUCTICON" Value="Pointerly.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/Mengkangping/Pointerly" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="UserPrograms" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="Pointerly">
+          <Component Id="Application" Guid="68c93c79-4a31-476c-a025-d634c030a7fd">
+            <RegistryValue Root="HKCU" Key="Software\Mengkangping\Pointerly"
+                           Name="InstallDir" Type="string" Value="[INSTALLFOLDER]" KeyPath="yes" />
+            <File Id="AppExe" Source="$(PublishDir)\Pointerly.exe" />
+            <File Source="$(PublishDir)\av_libglesv2.dll" />
+            <File Source="$(PublishDir)\libHarfBuzzSharp.dll" />
+            <File Source="$(PublishDir)\libSkiaSharp.dll" />
+            <File Source="$(PublishDir)\LICENSE" />
+            <File Source="$(PublishDir)\Lucide-LICENSE.txt" />
+            <File Source="$(PublishDir)\ThirdPartyNotices.txt" />
+            <Shortcut Id="StartMenuLink" Directory="ProgramMenuFolder" Name="Pointerly"
+                      Target="[#AppExe]" WorkingDirectory="INSTALLFOLDER" Icon="Pointerly.ico" />
+            <RemoveFolder Id="CleanupApp" On="uninstall" />
+            <RemoveFolder Id="CleanupPrograms" Directory="UserPrograms" On="uninstall" />
+          </Component>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+    <Feature Id="Main" Title="Pointerly">
+      <ComponentRef Id="Application" />
+    </Feature>
+  </Package>
+</Wix>
