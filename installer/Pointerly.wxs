@@ -1,7 +1,55 @@
-<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
   <Package Name="Pointerly" Manufacturer="$(Publisher)" Version="$(Version)"
            Scope="perUser" UpgradeCode="d656954b-e1b8-4f4e-ae33-dc6b43ac3f41">
-    <MajorUpgrade DowngradeErrorMessage="A newer version of Pointerly is already installed." />
+    <MajorUpgrade IgnoreLanguage="yes" DowngradeErrorMessage="已安装更高版本的 Pointerly。" />
+    <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />
+    <Property Id="DESKTOPSHORTCUT" Secure="yes">
+      <RegistrySearch Id="PreviousDesktopChoice" Root="HKCU" Key="Software\Mengkangping\Pointerly"
+                      Name="DesktopShortcut" Type="raw" Bitness="always64" />
+    </Property>
+    <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT" Value="Pointerly 已安装成功。你也可以从开始菜单打开它。" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="启动 Pointerly" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
+    <CustomAction Id="LaunchPointerly" FileRef="AppExe" ExeCommand="" Return="asyncNoWait" Impersonate="yes" />
+    <UI>
+      <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="LaunchPointerly" Order="1"
+               Condition="WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 AND NOT Installed AND NOT REMOVE AND NOT REINSTALL AND UILevel = 5" />
+      <!-- A later NewDialog event replaces the standard directory page on both paths. -->
+      <Publish Dialog="LicenseAgreementDlg" Control="Next" Event="NewDialog" Value="PointerlyFolderDlg"
+               Order="10" Condition="LicenseAccepted = 1" />
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="PointerlyFolderDlg"
+               Order="10" Condition="NOT Installed" />
+      <Dialog Id="PointerlyFolderDlg" Width="370" Height="270" Title="[ProductName] 安装程序">
+        <Control Id="Banner" Type="Bitmap" X="0" Y="0" Width="370" Height="44" Text="WixUI_Bmp_Banner" Disabled="yes" />
+        <Control Id="Title" Type="Text" X="15" Y="6" Width="260" Height="15" Text="{\WixUI_Font_Title}安装位置和快捷方式" Transparent="yes" />
+        <Control Id="Subtitle" Type="Text" X="25" Y="23" Width="280" Height="15" Text="为当前用户安装 Pointerly" Transparent="yes" />
+        <Control Id="TopLine" Type="Line" X="0" Y="44" Width="370" Height="0" />
+        <Control Id="Label" Type="Text" X="20" Y="62" Width="320" Height="15" Text="安装目录" />
+        <Control Id="Folder" Type="PathEdit" X="20" Y="81" Width="330" Height="18" Indirect="yes" Property="WIXUI_INSTALLDIR" />
+        <Control Id="ChangeFolder" Type="PushButton" X="280" Y="105" Width="70" Height="17" Text="更改(&amp;C)...">
+          <Publish Property="_BrowseProperty" Value="[WIXUI_INSTALLDIR]" />
+          <Publish Event="SpawnDialog" Value="BrowseDlg" />
+        </Control>
+        <Control Id="Desktop" Type="CheckBox" X="20" Y="145" Width="320" Height="18"
+                 Text="创建桌面快捷方式(&amp;D)" Property="DESKTOPSHORTCUT" CheckBoxValue="1" />
+        <Control Id="Hint" Type="Text" X="32" Y="168" Width="310" Height="28" Text="安装后，开始菜单中也会有 Pointerly 快捷方式。" />
+        <Control Id="BottomLine" Type="Line" X="0" Y="234" Width="370" Height="0" />
+        <Control Id="Back" Type="PushButton" X="180" Y="243" Width="56" Height="17" Text="上一步(&amp;B)">
+          <Publish Event="NewDialog" Value="LicenseAgreementDlg" />
+        </Control>
+        <Control Id="Next" Type="PushButton" X="236" Y="243" Width="56" Height="17" Default="yes" Text="下一步(&amp;N)">
+          <Publish Event="SetTargetPath" Value="[WIXUI_INSTALLDIR]" />
+          <Publish Event="DoAction" Value="WixUIValidatePath_X64" />
+          <Publish Event="SpawnDialog" Value="InvalidDirDlg" Condition="WIXUI_INSTALLDIR_VALID &lt;&gt; 1" />
+          <Publish Event="NewDialog" Value="VerifyReadyDlg" Condition="WIXUI_INSTALLDIR_VALID = 1" />
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="304" Y="243" Width="56" Height="17" Cancel="yes" Text="取消">
+          <Publish Event="SpawnDialog" Value="CancelDlg" />
+        </Control>
+      </Dialog>
+    </UI>
+    <WixVariable Id="WixUILicenseRtf" Value="bin\installer\License.rtf" />
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
     <Icon Id="Pointerly.ico" SourceFile="app.ico" />
     <Property Id="ARPPRODUCTICON" Value="Pointerly.ico" />
@@ -29,8 +77,17 @@
       </Directory>
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="DesktopFolder">
+      <Component Id="DesktopLink" Guid="73292C48-BF97-4A43-991D-F99D1848BAC5" Condition="DESKTOPSHORTCUT = 1">
+        <RegistryValue Root="HKCU" Key="Software\Mengkangping\Pointerly" Name="DesktopShortcut"
+                       Type="string" Value="1" KeyPath="yes" />
+        <Shortcut Id="DesktopShortcut" Name="Pointerly" Target="[#AppExe]"
+                  WorkingDirectory="INSTALLFOLDER" Icon="Pointerly.ico" />
+      </Component>
+    </StandardDirectory>
     <Feature Id="Main" Title="Pointerly">
       <ComponentRef Id="Application" />
+      <ComponentRef Id="DesktopLink" />
     </Feature>
   </Package>
 </Wix>

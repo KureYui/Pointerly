@@ -46,6 +46,28 @@ try {
     $notices += $mit.Replace($copyright, "Avalonia - Copyright 2013-2026 The AvaloniaUI Project" + [Environment]::NewLine + "MicroCom.Runtime - Copyright 2021 Nikita Tsukanov")
     $notices | Set-Content "$publish\ThirdPartyNotices.txt" -Encoding UTF8
 
+    # Render the project's ASCII MIT license in the wizard's rich text control.
+    $body = $mit.Trim().Replace('\', '\\').Replace('{', '\{').Replace('}', '\}')
+    $body = $body -replace '\r?\n\r?\n', '\par\par ' -replace '\r?\n', ' '
+    $rtf = '{\rtf1\ansi{\fonttbl{\f0 Segoe UI;}}\f0\fs18 ' + $body + '}'
+    Set-Content 'bin\installer\License.rtf' -Value $rtf -Encoding ASCII
+
+    $uiPackage = 'bin\installer\wixtoolset.ui.wixext.5.0.2.nupkg'
+    if (!(Test-Path $uiPackage)) {
+        $uri = 'https://api.nuget.org/v3-flatcontainer/wixtoolset.ui.wixext/5.0.2/wixtoolset.ui.wixext.5.0.2.nupkg'
+        Invoke-WebRequest -UseBasicParsing -Uri $uri -OutFile $uiPackage
+    }
+    if ((Get-FileHash $uiPackage).Hash -ne '5EF2C707614B9F70B6BBADD2D4ABCB4124EFEE215E9B16BFBC80113079A604C7') {
+        throw "Invalid WiX UI package. Remove $uiPackage and retry."
+    }
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $uiExtension = 'bin\installer\WixToolset.UI.wixext.dll'
+    $archive = [IO.Compression.ZipFile]::OpenRead((Resolve-Path $uiPackage).Path)
+    try {
+        $entry = $archive.GetEntry('wixext5/WixToolset.UI.wixext.dll')
+        [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, (Join-Path $PWD $uiExtension), $true)
+    } finally { $archive.Dispose() }
+
     if (!$WixDll) {
         $tools = 'bin\installer\tools'
         $wix = "$tools\wix.exe"
@@ -55,6 +77,7 @@ try {
         }
     }
     $arguments = @('build', 'installer\Pointerly.wxs', '-arch', 'x64', '-d', "Version=$version",
+                   '-ext', $uiExtension, '-culture', 'zh-CN',
                    '-d', "Publisher=$publisher", '-d', "PublishDir=$publish", '-pdbtype', 'none', '-o', $msi)
     if ($WixDll) { dotnet --roll-forward Major $WixDll @arguments }
     else { & $wix @arguments }

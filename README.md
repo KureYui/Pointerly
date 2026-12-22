@@ -1,12 +1,34 @@
-# Pointerly 指针管理器 1.2.0
+# Pointerly 指针管理器 1.2.2
 
 作者 [KureYui](https://github.com/Mengkangping)
 
-适用于 Windows x64。双击 `Pointerly-1.2.0-win-x64.msi`，安装后从开始菜单启动 Pointerly。安装包自带 .NET 10 运行时，界面使用 Avalonia 11.3.24。便携版请保留 Pointerly.exe 同目录的三个 DLL。
+## 下载与安装
 
-程序按当前用户安装到 `%LOCALAPPDATA%\Programs\Pointerly`。在 Windows 设置的“应用”中卸载时会保留皮肤库和现有鼠标设置。要恢复系统方案，请先在程序中切换至 Windows 内置方案。
+在 [GitHub Releases](https://github.com/Mengkangping/Pointerly/releases) 下载 Windows x64 的 `.msi` 安装包。
+
+双击 `Pointerly-1.2.2-win-x64.msi` 打开中文安装向导。在“安装位置和快捷方式”页选择目录，可勾选“创建桌面快捷方式”，首次安装默认不勾选。开始菜单始终保留 Pointerly 入口。
+
+安装成功后，“启动 Pointerly”默认勾选。点击“完成”即可打开程序，取消勾选则只关闭向导。修复、卸载和静默安装时不会自动启动程序。
+
+安装包自带 .NET 10 运行时，界面使用 Avalonia 11.3.24。便携版请保留 Pointerly.exe 同目录的三个 DLL。
+
+程序按当前用户安装，默认目录为 `%LOCALAPPDATA%\Programs\Pointerly`。在 Windows 设置的“应用”中卸载时会保留皮肤库和现有鼠标设置。要恢复系统方案，请先在程序中切换至 Windows 内置方案。
 
 Pointerly 采用 [MIT 许可证](LICENSE)。Lucide 图标的许可见 [Lucide-LICENSE.txt](Lucide-LICENSE.txt)。
+
+## 软件截图
+
+### 指针皮肤管理
+
+以 Windows 内置的 Aero 方案为例，可以切换指针角色和预览大小。
+
+![Pointerly 指针皮肤管理，正在预览 Windows Aero](docs/screenshots/cursor-library.png)
+
+### 鼠标设置
+
+调整指针大小、速度和双击间隔，并在右侧测试区即时试用。
+
+![Pointerly 鼠标设置，显示指针大小和鼠标测试区](docs/screenshots/mouse-settings.png)
 
 ## 使用
 
@@ -41,7 +63,7 @@ Avalonia 负责界面和交互。预览依赖 Windows 的 LoadImageW 和 DrawIco
 
 安装 .NET 10 SDK，用支持 .NET 10 的 Rider 或 Visual Studio 打开 `Pointerly.sln`。等待 NuGet 还原完成，选择 Pointerly 启动配置。Visual Studio 按 F5 调试，Rider 点击运行按钮。首次还原需要访问 NuGet 或已有依赖缓存。
 
-生成 MSI 时，在源码根目录打开 PowerShell，运行 `.\installer\build.ps1`。脚本会将 WiX 5.0.2 安装到本地构建目录，并在 `bin\installer` 下生成自包含安装包。普通开发调试不需要 WiX。
+生成 MSI 时，在源码根目录打开 PowerShell，运行 `.\installer\build.ps1`。首次打包会从 NuGet 下载 WiX 5.0.2 及配套的 UI 扩展，在 `bin\installer` 下生成自包含安装包。普通开发调试不需要 WiX。
 
 在 Windows x64 安装 .NET 10 SDK 后，在源码根目录运行以下命令。自测模式在当前目录创建独立的 check- 开头的测试目录，使用 Windows Aero 作为静态样例。
 

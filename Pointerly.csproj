@@ -12,7 +12,7 @@
     <Authors>KureYui</Authors>
     <Company>$(Authors)</Company>
     <Copyright>Copyright (c) 2026 KureYui</Copyright>
-    <Version>1.2.0</Version>
+    <Version>1.2.2</Version>
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="icons.json" />
