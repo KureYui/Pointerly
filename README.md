@@ -1,10 +1,10 @@
 # Pointerly 指针管理器 1.2.2
 
-作者 [KureYui](https://github.com/Mengkangping)
+作者 [KureYui](https://github.com/KureYui)
 
 ## 下载与安装
 
-在 [GitHub Releases](https://github.com/Mengkangping/Pointerly/releases) 下载 Windows x64 的 `.msi` 安装包。
+在 [GitHub Releases](https://github.com/KureYui/Pointerly/releases) 下载 Windows x64 的 `.msi` 安装包。
 
 双击 `Pointerly-1.2.2-win-x64.msi` 打开中文安装向导。在“安装位置和快捷方式”页选择目录，可勾选“创建桌面快捷方式”，首次安装默认不勾选。开始菜单始终保留 Pointerly 入口。
 
